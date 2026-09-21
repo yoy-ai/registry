@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "5.9.1",
-    "updated": "2026-09-18",
-    "description": "YOY Unified AI Model Registry — SINGLE SOURCE OF TRUTH. All provider/model data verified from official provider websites July 2026. Covers LLM chat, image gen, video gen, audio/TTS/STT, web search, embeddings, and music generation. Rebuilt 2026-08-23: legacy models hidden, specialists removed from chat, current models verified from official websites. | v5.8.2: zai vision-routing fix, coding-plan support per docs.z.ai (2026-09-16) | v5.8.4: web-search capability matrix verified per provider (docs.z.ai web_search, docs.claude.com web_search tool, xAI live search, DashScope enable_search); Perplexity sonar + Z.AI GLM + Anthropic Claude now search-enabled on the same chat key. | v5.8.5: specialist-surface cleanup — dead/never-existed ids hidden (dall-e-3 removed 2026-05-12, dall-e-4/sora-turbo/veo-4 non-existent, imagen-3.0 shut down, lyria-2/3 superseded by Lyria 3.5). | v5.9.0 (schema v1): LOCKED SCHEMA - fixed vocabulary, required fields and cross-field invariants; emoji derived deterministically for every model; every visible model declares pricing provenance (costIn/costOut/costTier/costUnit, or costUnit=unknown + unverified flag); category aliases and legacy field names normalised; validated by scripts/validate-registry.js and enforced by the auto-updater publish gate. Spec: src/ai/REGISTRY-SCHEMA.md | v5.9.1: official Z.AI and Alibaba Model Studio audit for GLM-5.3/Flash/FlashX and Qwen3.8 Max/Flash.",
+    "version": "5.9.2",
+    "updated": "2026-09-21",
+    "description": "YOY Unified AI Model Registry — SINGLE SOURCE OF TRUTH. All provider/model data verified from official provider websites July 2026. Covers LLM chat, image gen, video gen, audio/TTS/STT, web search, embeddings, and music generation. Rebuilt 2026-08-23: legacy models hidden, specialists removed from chat, current models verified from official websites. | v5.8.2: zai vision-routing fix, coding-plan support per docs.z.ai (2026-09-16) | v5.8.4: web-search capability matrix verified per provider (docs.z.ai web_search, docs.claude.com web_search tool, xAI live search, DashScope enable_search); Perplexity sonar + Z.AI GLM + Anthropic Claude now search-enabled on the same chat key. | v5.8.5: specialist-surface cleanup — dead/never-existed ids hidden (dall-e-3 removed 2026-05-12, dall-e-4/sora-turbo/veo-4 non-existent, imagen-3.0 shut down, lyria-2/3 superseded by Lyria 3.5). | v5.9.0 (schema v1): LOCKED SCHEMA - fixed vocabulary, required fields and cross-field invariants; emoji derived deterministically for every model; every visible model declares pricing provenance (costIn/costOut/costTier/costUnit, or costUnit=unknown + unverified flag); category aliases and legacy field names normalised; validated by scripts/validate-registry.js and enforced by the auto-updater publish gate. Spec: src/ai/REGISTRY-SCHEMA.md | v5.9.1: official Z.AI and Alibaba Model Studio audit for GLM-5.3/Flash/FlashX and Qwen3.8 Max/Flash. | v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
     "costTierLegend": {
       "$": "Free or near-free (<$0.50/1M tokens input)",
       "$$": "Budget ($0.50-$5/1M tokens input)",
@@ -22,12 +22,10 @@
       "reasoning": "Specialized reasoning model",
       "moderation": "Content moderation model"
     },
-    "lastAudited": "2026-08-09",
-    "auditNote": "Live-verified Aug 9 2026: GLM-5.2 pricing corrected, DeepSeek retirement flagged, GPT-5.6 pricing corrected, grok-4.6 removed, M3 ctx 1M, added Sonnet 5/Opus 4.8/qwen3.5-plus/qwen3-max/deepseek-v4-pro, 8 empty providers removed.",
-    "updatedAt": "2026-09-18T09:46:30.743Z",
-    "schemaVersion": 1,
-    "lastCompleted": "2026-09-18",
-    "completionNote": "Schema v1 completion pass: derived family/strengths/advice/riskFlags/chatRole/costTier, normalised urls + auth, honest pricing provenance."
+    "lastAudited": "2026-09-21",
+    "auditNote": "Live-verified Sep 21 2026 (weekly ONLY-TRUTH audit): v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
+    "updatedAt": "2026-09-21T09:00:00.000Z",
+    "schemaVersion": 1
   },
   "providers": {
     "openai": {
@@ -985,8 +983,8 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 5,
-          "costOut": 30,
+          "costIn": 4,
+          "costOut": 20,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1048576,
           "maxOutput": 128000,
@@ -1025,8 +1023,9 @@
             "userHint": "Most capable OpenAI model. Use for your hardest tasks."
           },
           "riskFlags": [],
-          "lastVerified": "2026-07-31",
-          "source": "https://openai.com/index/gpt-5-6/"
+          "lastVerified": "2026-09-21",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "note": "Promotional pricing at least through 2026-11-21 (official developers.openai.com pricing page); standard rate $5/$30 per CloudZero Sep-4 table."
         },
         "gpt-5.6-terra": {
           "label": "GPT-5.6 Terra",
@@ -1045,9 +1044,9 @@
             "sttSelectable": false,
             "visionSelectable": true
           },
-          "costTier": "$",
-          "costIn": 2.5,
-          "costOut": 15,
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 12,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1048576,
           "maxOutput": 128000,
@@ -1086,8 +1085,9 @@
             "userHint": "Best balance of intelligence and cost in GPT-5.6 family."
           },
           "riskFlags": [],
-          "lastVerified": "2026-07-31",
-          "source": "https://openai.com/index/gpt-5-6/"
+          "lastVerified": "2026-09-21",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "note": "-20% price cut effective 2026-07-30 (OpenAI announcement via CloudZero; LLM Gateway shows same)."
         },
         "gpt-5.6-luna": {
           "label": "GPT-5.6 Luna",
@@ -1107,8 +1107,8 @@
             "visionSelectable": true
           },
           "costTier": "$",
-          "costIn": 1,
-          "costOut": 6,
+          "costIn": 0.2,
+          "costOut": 1.2,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1048576,
           "maxOutput": 128000,
@@ -1147,8 +1147,9 @@
             "userHint": "Cheapest GPT-5.6 model. Good for everyday tasks at scale."
           },
           "riskFlags": [],
-          "lastVerified": "2026-07-31",
-          "source": "https://openai.com/index/gpt-5-6/"
+          "lastVerified": "2026-09-21",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "note": "-80% price cut effective 2026-07-30 (OpenAI announcement via CloudZero; LLM Gateway + BenchLM agree)."
         },
         "dall-e-4": {
           "label": "DALL-E 4",
@@ -1900,6 +1901,132 @@
           "endpoint": "/chat/completions",
           "description": "OpenAI's latest flagship (Sep 3 2026). First model at Critical cybersecurity level under Preparedness Framework.",
           "costCachedIn": 1
+        },
+        "gpt-image-2.5-flare": {
+          "label": "GPT Image 2.5 Flare",
+          "emoji": "🎨",
+          "family": "gpt-image-2.5",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": true,
+            "imageToImage": true,
+            "inpainting": true,
+            "imageOut": true,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "image generation",
+            "editing"
+          ],
+          "advice": {
+            "summary": "OpenAI's fast image generation/editing model for everyday workflows.",
+            "userHint": "Fast everyday image model."
+          },
+          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "source": "https://llmgateway.io/models/gpt-image-2-5-flare",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
+        },
+        "gpt-image-2.5-sunburst": {
+          "label": "GPT Image 2.5 Sunburst",
+          "emoji": "🎨",
+          "family": "gpt-image-2.5",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": true,
+            "imageToImage": true,
+            "inpainting": true,
+            "imageOut": true,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "image generation",
+            "editing"
+          ],
+          "advice": {
+            "summary": "OpenAI's most capable image generation and editing model, precise edits.",
+            "userHint": "Top-tier image model for precise edits."
+          },
+          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "source": "https://llmgateway.io/models/gpt-image-2-5-sunburst",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
         }
       },
       "endpoint": "https://api.openai.com/v1",
@@ -4294,6 +4421,256 @@
           "source": "https://ai.google.dev/gemini-api/docs/models",
           "releaseDate": "2026-09-02",
           "description": "Released Sep 2 2026 alongside 3.8 Flash Cyber variant. $0.75/$3.75 intro through Dec 31 2026."
+        },
+        "gemini-3.8-live": {
+          "label": "Gemini 3.8 Live",
+          "emoji": "🗣",
+          "family": "gemini-3.8-live",
+          "categories": [
+            "tts"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "low-latency voice",
+            "Live API"
+          ],
+          "advice": {
+            "summary": "Default Live API model for low-latency voice agents without reasoning delays.",
+            "userHint": "Default Live API model for low-latency voice agents without reasoning delays."
+          },
+          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
+        },
+        "gemini-3.8-live-extended-thinking": {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "emoji": "🗣",
+          "family": "gemini-3.8-live",
+          "categories": [
+            "tts"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "low-latency voice",
+            "Live API"
+          ],
+          "advice": {
+            "summary": "High-reasoning Live API model for voice interactions.",
+            "userHint": "High-reasoning Live API model for voice interactions."
+          },
+          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
+        },
+        "gemini-3.5-transcribe": {
+          "label": "Gemini 3.5 Transcribe",
+          "emoji": "🎧",
+          "family": "gemini-3.5-transcribe",
+          "categories": [
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": true,
+            "visionSelectable": false
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": true,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "low-latency STT",
+            "speaker diarization",
+            "word timestamps"
+          ],
+          "advice": {
+            "summary": "Low-latency STT with utterance-based language detection, diarization, word timestamps.",
+            "userHint": "Google STT with diarization."
+          },
+          "note": "New Stable on official Gemini models page. Pricing not yet verified.",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
+        },
+        "gemini-omni-1.1-flash": {
+          "label": "Gemini Omni Flash",
+          "emoji": "🎬",
+          "family": "gemini-omni",
+          "categories": [
+            "video_generation"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": true,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costUnit": "unknown",
+          "riskFlags": [
+            "unverified"
+          ],
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": true,
+            "imageToVideo": true,
+            "videoToVideo": true,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "fast video generation",
+            "editing",
+            "native audio"
+          ],
+          "advice": {
+            "summary": "Fast video generation, editing, keyframe interpolation and extension with native audio.",
+            "userHint": "New Omni-series video model."
+          },
+          "note": "New Omni series on official Gemini models page (endpoint gemini-omni-1.1-flash). Pricing not yet verified.",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "addedAt": "2026-09-21",
+          "lastVerified": "2026-09-21"
         }
       },
       "endpoint": "https://generativelanguage.googleapis.com/v1beta",
@@ -4381,7 +4758,7 @@
           ],
           "chatRole": "secondary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -4428,11 +4805,14 @@
             ],
             "userHint": "Budget DeepSeek model for high-volume tasks."
           },
-          "riskFlags": [],
-          "lastVerified": "2026-07-31",
+          "riskFlags": [
+            "deprecated"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://api-docs.deepseek.com/",
           "apiName": "deepseek-flash",
-          "note": "Legacy name — still accepted by the API; requests are served by DeepSeek-V4.1-Flash at Flash pricing."
+          "note": "Retired 2026-09-10: name still accepted but served by deepseek-v4.1-flash at Flash price (official api-docs.deepseek.com).",
+          "hidden": true
         },
         "deepseek-v4-pro": {
           "label": "DeepSeek V4 Pro",
@@ -6817,8 +7197,8 @@
             "visionSelectable": false
           },
           "costTier": "$$",
-          "costIn": 3,
-          "costOut": 15,
+          "costIn": 2,
+          "costOut": 6,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1000000,
           "maxOutput": 131072,
@@ -6850,9 +7230,10 @@
             "userHint": "Latest xAI model."
           },
           "riskFlags": [],
-          "lastVerified": "2026-08-23",
+          "lastVerified": "2026-09-21",
           "source": "https://docs.x.ai/developers/models",
-          "endpoint": "/chat/completions"
+          "endpoint": "/chat/completions",
+          "note": "Below 200K input: $2 in / $6 out, $0.50 cached in (docs.x.ai; BenchLM, aipricing.guru, mem0 agree)."
         },
         "grok-imagine-image-2.0": {
           "label": "Grok Imagine Image 2.0",
@@ -8695,11 +9076,13 @@
             "userHint": "Cheapest stable Qwen option."
           },
           "riskFlags": [
-            "deprecated"
+            "deprecated",
+            "retiring"
           ],
           "lastVerified": "2026-08-23",
           "source": "https://www.alibabacloud.com/help/en/model-studio/developer-reference/what-is-qwen-llm",
-          "hidden": true
+          "hidden": true,
+          "note": "Shutdown announced for 2026-10-10 (innfactory/EU availability tracker, 2026-10). Already hidden."
         },
         "qwen-3.7-max": {
           "label": "Qwen 3.7 Max",
@@ -10246,12 +10629,12 @@
             "sttSelectable": false,
             "visionSelectable": true
           },
-          "costTier": "$$",
-          "costIn": 0.5,
-          "costOut": 2,
+          "costTier": "$",
+          "costIn": 0.3,
+          "costOut": 1.2,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1048576,
-          "maxOutput": 4096,
+          "maxOutput": 262144,
           "capabilities": {
             "textIn": true,
             "imageIn": true,
@@ -10286,8 +10669,9 @@
             "userHint": "Chinese AI leader with 1M context and multimodal."
           },
           "riskFlags": [],
-          "lastVerified": "2026-07-31",
-          "source": "https://platform.minimaxi.com/"
+          "lastVerified": "2026-09-21",
+          "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
+          "note": "Standard tier $0.30/$1.20 up to 512K input, doubled above (platform.minimax.io paygo page; puter, minimax-ai.chat, morphllm agree)."
         }
       },
       "endpoint": "https://api.minimax.io/v1",
@@ -14823,10 +15207,10 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 1.1,
-          "costOut": 4.5,
+          "costIn": 3,
+          "costOut": 15,
           "costUnit": "per_1m_tokens",
-          "contextWindow": 256000,
+          "contextWindow": 1048576,
           "maxOutput": 65536,
           "capabilities": {
             "textIn": true,
@@ -14863,8 +15247,9 @@
             "userHint": "Powerful Chinese model. Excellent for coding and long-context tasks."
           },
           "riskFlags": [],
-          "lastVerified": "2026-07-31",
-          "source": "https://platform.moonshot.ai/docs"
+          "lastVerified": "2026-09-21",
+          "source": "https://platform.moonshot.ai/docs/pricing",
+          "note": "First-party Moonshot rate $3/$15 (BenchLM, costgoat, spheron, geotoolbox); OpenRouter discounted $1.70/$8.50; cache-hit input $0.30."
         },
         "kimi-k2.7-code": {
           "label": "Kimi K2.7 Code",
@@ -15589,6 +15974,82 @@
           "riskFlags": [],
           "source": "https://developer.meta.com/ai/products/meta-model-api/",
           "description": "Meta's first closed frontier model — agentic workflows, competitive coding, native multimodal perception. OpenAI SDK compatible (dev.meta.ai)."
+        },
+        "muse-spark-1.3-contributor": {
+          "label": "Muse Spark 1.3 Contributor",
+          "emoji": "💬",
+          "family": "muse-spark-1.3",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costUnit": "unknown",
+          "contextWindow": 1000000,
+          "maxOutput": 65536,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false
+          },
+          "strengths": [
+            "agentic",
+            "coding",
+            "reasoning",
+            "multimodal"
+          ],
+          "advice": {
+            "summary": "Muse Spark 1.3 - general assistant.",
+            "recommendedFor": [
+              "Agentic",
+              "Coding",
+              "Reasoning",
+              "Multimodal"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "Muse Spark 1.3 is best for agentic."
+          },
+          "riskFlags": [
+            "unverified"
+          ],
+          "source": "https://llmgateway.io/models/muse-spark-1.3-contributor",
+          "description": "Meta's first closed frontier model — agentic workflows, competitive coding, native multimodal perception. OpenAI SDK compatible (dev.meta.ai).",
+          "note": "Contributor variant released 2026-09-02 (LLM Gateway timeline). Pricing/positioning pending official Meta docs - unverified.",
+          "addedAt": "2026-09-21"
         }
       },
       "endpoint": "https://api.together.xyz/v1",
@@ -17306,6 +17767,70 @@
           "releaseDate": "2026-09",
           "apiName": "glm-5.3-flash",
           "hidden": false
+        },
+        "glm-5.3-flashx": {
+          "label": "GLM-5.3 FlashX (Coding)",
+          "emoji": "👁",
+          "family": "glm-5.3",
+          "categories": [
+            "chat",
+            "vision"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costUnit": "unknown",
+          "contextWindow": 1000000,
+          "maxOutput": 131072,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": true,
+            "jsonMode": true,
+            "streaming": true,
+            "reasoning": true,
+            "coding": true,
+            "visionChat": true,
+            "webSearch": true
+          },
+          "strengths": [
+            "speed",
+            "coding",
+            "agent workflows",
+            "vision"
+          ],
+          "advice": {
+            "summary": "Fastest GLM-5.3 variant via Coding Plan — low-latency agent + vision work.",
+            "recommendedFor": [
+              "Fast agent tasks",
+              "Coding",
+              "Website work",
+              "Image understanding"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "Coding Plan's speed tier — pick when latency matters."
+          },
+          "riskFlags": [
+            "unverified"
+          ],
+          "source": "https://docs.z.ai/devpack/overview",
+          "releaseDate": "2026-09",
+          "apiName": "glm-5.3-flashx",
+          "hidden": false
         }
       },
       "auth": "bearer",
@@ -17315,6 +17840,11 @@
     }
   },
   "meta": {
-    "patched": "specialist-cleanup-v5.8.5"
+    "patched": "specialist-cleanup-v5.8.5",
+    "version": "5.9.2",
+    "updated": "2026-09-21",
+    "description": " | v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
+    "lastAudited": "2026-09-21",
+    "auditNote": "Live-verified Sep 21 2026 (weekly ONLY-TRUTH audit): v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10."
   }
 }
