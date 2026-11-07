@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "version": "5.9.2",
-    "updated": "2026-09-21",
-    "description": "YOY Unified AI Model Registry — SINGLE SOURCE OF TRUTH. All provider/model data verified from official provider websites July 2026. Covers LLM chat, image gen, video gen, audio/TTS/STT, web search, embeddings, and music generation. Rebuilt 2026-08-23: legacy models hidden, specialists removed from chat, current models verified from official websites. | v5.8.2: zai vision-routing fix, coding-plan support per docs.z.ai (2026-09-16) | v5.8.4: web-search capability matrix verified per provider (docs.z.ai web_search, docs.claude.com web_search tool, xAI live search, DashScope enable_search); Perplexity sonar + Z.AI GLM + Anthropic Claude now search-enabled on the same chat key. | v5.8.5: specialist-surface cleanup — dead/never-existed ids hidden (dall-e-3 removed 2026-05-12, dall-e-4/sora-turbo/veo-4 non-existent, imagen-3.0 shut down, lyria-2/3 superseded by Lyria 3.5). | v5.9.0 (schema v1): LOCKED SCHEMA - fixed vocabulary, required fields and cross-field invariants; emoji derived deterministically for every model; every visible model declares pricing provenance (costIn/costOut/costTier/costUnit, or costUnit=unknown + unverified flag); category aliases and legacy field names normalised; validated by scripts/validate-registry.js and enforced by the auto-updater publish gate. Spec: src/ai/REGISTRY-SCHEMA.md | v5.9.1: official Z.AI and Alibaba Model Studio audit for GLM-5.3/Flash/FlashX and Qwen3.8 Max/Flash. | v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
+    "version": "5.9.6",
+    "updated": "2026-11-07",
+    "description": "YOY Unified AI Model Registry — SINGLE SOURCE OF TRUTH. All provider/model data verified from official provider websites July 2026. Covers LLM chat, image gen, video gen, audio/TTS/STT, web search, embeddings, and music generation. Rebuilt 2026-08-23: legacy models hidden, specialists removed from chat, current models verified from official websites. | v5.8.2: zai vision-routing fix, coding-plan support per docs.z.ai (2026-09-16) | v5.8.4: web-search capability matrix verified per provider (docs.z.ai web_search, docs.claude.com web_search tool, xAI live search, DashScope enable_search); Perplexity sonar + Z.AI GLM + Anthropic Claude now search-enabled on the same chat key. | v5.8.5: specialist-surface cleanup — dead/never-existed ids hidden (dall-e-3 removed 2026-05-12, dall-e-4/sora-turbo/veo-4 non-existent, imagen-3.0 shut down, lyria-2/3 superseded by Lyria 3.5). | v5.9.0 (schema v1): LOCKED SCHEMA - fixed vocabulary, required fields and cross-field invariants; emoji derived deterministically for every model; every visible model declares pricing provenance (costIn/costOut/costTier/costUnit, or costUnit=unknown + unverified flag); category aliases and legacy field names normalised; validated by scripts/validate-registry.js and enforced by the auto-updater publish gate. Spec: src/ai/REGISTRY-SCHEMA.md | v5.9.1: official Z.AI and Alibaba Model Studio audit for GLM-5.3/Flash/FlashX and Qwen3.8 Max/Flash. | v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10. | v5.9.3 (2026-10-19 weekly audit): scanned 36 providers. OPENAI: added gpt-6.1-sol ($2/$10, cached $0.10); corrected 7 stale prices vs official rate card (gpt-5.4 $5/$30→$2.50/$15, gpt-5.4-mini→$0.75/$4.50, gpt-5.4-nano→$0.20/$1.25, gpt-5.4-pro $5/$40→$30/$180, gpt-5.5→$5/$30, gpt-5.5-pro→$30/$180, o3 $10/$40→$2/$8). ANTHROPIC: claude-opus-5-5 $5/$25→$4/$20. MISTRAL: 5 corrections (Medium 3.5→$1.50/$7.50, Large 3→$0.50/$1.50, Small 4→$0.15/$0.60, Ministral 3 14B/8B now symmetric). Flags for next week: qwen, deepseek-v4-pro, kimi-k2.6, grok-build-0.1 pricing unverified. | v5.9.4 (2026-11-07 weekly audit, Fay): +13 models (gpt-6.1-terra/-pro, gemini-4-argon, gemini-omni-1.2-flash, gemini-nano-banana-2.1, deepseek-v4.1-flash-1017, glm-5.3-prime, glm-5.3-flashx-legal, qwen3.8-max-prime, qwen3.8-omni-flash, kimi-k3.1-pro, mistral-large-4-0, minimax-m3.1-flash); deepseek-v4.1-flash hidden (superseded by official V4.1-Flash-1017); kimi-k2.6 + qwen3.8-max/flash prices OR-verified.",
     "costTierLegend": {
       "$": "Free or near-free (<$0.50/1M tokens input)",
       "$$": "Budget ($0.50-$5/1M tokens input)",
@@ -22,9 +22,9 @@
       "reasoning": "Specialized reasoning model",
       "moderation": "Content moderation model"
     },
-    "lastAudited": "2026-09-21",
-    "auditNote": "Live-verified Sep 21 2026 (weekly ONLY-TRUTH audit): v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
-    "updatedAt": "2026-09-21T09:00:00.000Z",
+    "lastAudited": "2026-11-07",
+    "auditNote": "v5.9.5 (2026-11-07 live-docs audit, Fay): re-verified every provider row against official documentation fetched today. OPENAI: added the 2026 audio/realtime line (gpt-live-1 $0.05/min, gpt-realtime-2.1 / 2.1-mini / 2, gpt-realtime-translate, gpt-live-transcribe, gpt-realtime-whisper, gpt-audio-1.5, gpt-transcribe), image line (gpt-image-2.6-sunburst / -flare), and the Daybreak cyber/legal/life-sciences rows (gpt-6-cyber, gpt-5.6-cyber, gpt-6-astra-law, gpt-6-rosalind). REMOVED gpt-6.1-terra-pro - it does not exist in the official catalogue and its model page returns 404. HID 5 terminal-flag models that were still selectable (gpt-5.4-nano, gpt-image-1, gpt-image-1.5, gpt-image-1-mini, gpt-4o-mini-tts). GOOGLE: added gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.5-live-translate-preview, gemini-3.5-transcribe-live, gemini-2.5-flash-image (legacy); HID deprecated gemini-2.5-pro and gemini-2.5-flash (auto-routing to 3.8-flash / 3.5-flash-lite on 2026-12-01). ANTHROPIC: lineup confirmed current + correctly priced (Fable 5.1 $10/$50, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50). PRICES RE-CONFIRMED vs official rate card: gpt-6-astra 10/50, gpt-6.1-sol 2/10, gpt-6.1-terra 1/5, gpt-6-luna 0.10/0.50, gpt-5.6-sol 4/20, gpt-5.6-terra 2/12, gpt-5.6-luna 0.20/1.20, gemini-4-argon 2/10 (rises to 4/20 on 2026-12-01), gemini-3.8-flash 0.75/3.75 (rises 2027-01-01). meta block repaired - it was stuck at v5.9.3 / 2026-10-19 while _meta said v5.9.4. v5.9.6 (2026-11-07): reconciled six audit vision/lifecycle findings; deprecated/non-catalogue rows hidden and GLM-5.3 FlashX Legal vision surface enabled.",
+    "updatedAt": "2026-11-07T12:28:20.353Z",
     "schemaVersion": 1
   },
   "providers": {
@@ -54,8 +54,8 @@
             "visionSelectable": true
           },
           "costTier": "$$$$",
-          "costIn": 5,
-          "costOut": 30,
+          "costIn": 2.5,
+          "costOut": 15,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1047576,
           "maxOutput": 16384,
@@ -95,8 +95,8 @@
             "userHint": "Best OpenAI choice for demanding tasks."
           },
           "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://developers.openai.com/api/docs/models/gpt-5.4"
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing"
         },
         "gpt-5.4-mini": {
           "label": "GPT-5.4 mini",
@@ -116,8 +116,8 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 0.4,
-          "costOut": 1.6,
+          "costIn": 0.75,
+          "costOut": 4.5,
           "costUnit": "per_1m_tokens",
           "contextWindow": 128000,
           "maxOutput": 16384,
@@ -155,8 +155,8 @@
             "userHint": "Cost-efficient default for most everyday tasks."
           },
           "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://developers.openai.com/api/docs/models"
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing"
         },
         "gpt-4.1": {
           "label": "GPT-4.1",
@@ -426,8 +426,8 @@
             "visionSelectable": true
           },
           "costTier": "$$$$",
-          "costIn": 10,
-          "costOut": 40,
+          "costIn": 2,
+          "costOut": 8,
           "costUnit": "per_1m_tokens",
           "contextWindow": 200000,
           "maxOutput": 100000,
@@ -468,8 +468,8 @@
             "rate-limited",
             "deprecated"
           ],
-          "lastVerified": "2026-08-23",
-          "source": "https://developers.openai.com/api/docs/models",
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing",
           "hidden": true
         },
         "gpt-image-1": {
@@ -482,12 +482,12 @@
           "chatRole": "specialized",
           "uiPlacement": {
             "mainApiSelectable": false,
-            "imageGenSelectable": true,
+            "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -513,10 +513,15 @@
             "userHint": "Great for detailed prompts."
           },
           "riskFlags": [
-            "retiring"
+            "retiring",
+            "deprecated"
           ],
-          "lastVerified": "2026-08-09",
-          "source": "https://openai.com"
+          "lastVerified": "2026-11-07",
+          "source": "https://openai.com",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official catalogue lists GPT-Image-1 as Shut down (verified 2026-11-07).",
+          "hiddenAt": "2026-11-07"
         },
         "dall-e-3": {
           "label": "DALL-E 3",
@@ -533,7 +538,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -578,7 +583,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": true,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -617,7 +622,10 @@
             "deprecated"
           ],
           "lastVerified": "2026-03-30",
-          "source": "https://developers.openai.com/api/docs/models"
+          "source": "https://developers.openai.com/api/docs/models",
+          "hidden": true,
+          "hiddenReason": "retired / dead model (deprecated) - hidden per SCHEMA.md §9 (D41-F001)",
+          "hiddenAt": "2026-10-14"
         },
         "whisper-1": {
           "label": "Whisper",
@@ -634,7 +642,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": true,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -675,7 +683,10 @@
             "deprecated"
           ],
           "lastVerified": "2026-03-30",
-          "source": "https://developers.openai.com/api/docs/models"
+          "source": "https://developers.openai.com/api/docs/models",
+          "hidden": true,
+          "hiddenReason": "retired / dead model (deprecated) - hidden per SCHEMA.md §9 (D41-F001)",
+          "hiddenAt": "2026-10-14"
         },
         "gpt-5.4-nano": {
           "label": "GPT-5.4 nano",
@@ -684,9 +695,9 @@
           "categories": [
             "chat"
           ],
-          "chatRole": "primary",
+          "chatRole": "not-chat",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -695,8 +706,8 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 0.1,
-          "costOut": 0.4,
+          "costIn": 0.2,
+          "costOut": 1.25,
           "costUnit": "per_1m_tokens",
           "contextWindow": 400000,
           "maxOutput": 16384,
@@ -732,9 +743,16 @@
             ],
             "userHint": "Best value for simple, high-volume tasks."
           },
-          "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://openai.com/api/pricing/"
+          "riskFlags": [
+            "deprecated"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official model lifecycle audit: terminal/deprecated runtime entry; retained only as migration alias.",
+          "hiddenAt": "2026-11-07",
+          "chatSelectable": false
         },
         "gpt-4.1-mini": {
           "label": "GPT-4.1 mini",
@@ -927,7 +945,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 1.1,
@@ -1166,7 +1184,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -1213,7 +1231,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": true,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -1259,7 +1277,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$$",
@@ -1305,7 +1323,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$$$",
@@ -1354,7 +1372,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$$$",
@@ -1389,7 +1407,10 @@
             "deprecated"
           ],
           "lastVerified": "2026-08-09",
-          "source": "https://platform.openai.com/docs/models"
+          "source": "https://platform.openai.com/docs/models",
+          "hidden": true,
+          "hiddenReason": "retired / dead model (deprecated) - hidden per SCHEMA.md §9 (D41-F001)",
+          "hiddenAt": "2026-10-14"
         },
         "sora-2-pro": {
           "label": "Sora 2 Pro",
@@ -1406,7 +1427,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$$$$",
@@ -1440,7 +1461,10 @@
             "deprecated"
           ],
           "lastVerified": "2026-08-09",
-          "source": "https://platform.openai.com/docs/models"
+          "source": "https://platform.openai.com/docs/models",
+          "hidden": true,
+          "hiddenReason": "retired / dead model (deprecated) - hidden per SCHEMA.md §9 (D41-F001)",
+          "hiddenAt": "2026-10-14"
         },
         "gpt-image-2": {
           "label": "GPT Image 2",
@@ -1505,8 +1529,8 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 1.25,
-          "costOut": 10,
+          "costIn": 5,
+          "costOut": 30,
           "costUnit": "per_1m_tokens",
           "contextWindow": 400000,
           "maxOutput": 128000,
@@ -1534,7 +1558,8 @@
             "userHint": "GPT-5.5 is best for vision."
           },
           "riskFlags": [],
-          "source": "https://developers.openai.com/api/docs/models",
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing",
           "description": "A new class of intelligence for coding and professional work."
         },
         "gpt-5.5-pro": {
@@ -1555,8 +1580,8 @@
             "visionSelectable": true
           },
           "costTier": "$$$",
-          "costIn": 5,
-          "costOut": 40,
+          "costIn": 30,
+          "costOut": 180,
           "costUnit": "per_1m_tokens",
           "contextWindow": 400000,
           "maxOutput": 128000,
@@ -1584,7 +1609,8 @@
             "userHint": "GPT-5.5 Pro is best for vision."
           },
           "riskFlags": [],
-          "source": "https://developers.openai.com/api/docs/models",
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing",
           "description": "Version of GPT-5.5 that produces smarter and more precise responses."
         },
         "gpt-5.4-pro": {
@@ -1605,8 +1631,8 @@
             "visionSelectable": true
           },
           "costTier": "$$$",
-          "costIn": 5,
-          "costOut": 40,
+          "costIn": 30,
+          "costOut": 180,
           "costUnit": "per_1m_tokens",
           "contextWindow": 400000,
           "maxOutput": 128000,
@@ -1634,7 +1660,8 @@
             "userHint": "GPT-5.4 Pro is best for vision."
           },
           "riskFlags": [],
-          "source": "https://developers.openai.com/api/docs/models",
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing",
           "description": "Version of GPT-5.4 that produces smarter and more precise responses."
         },
         "gpt-image-1.5": {
@@ -1647,12 +1674,12 @@
           "chatRole": "not-chat",
           "uiPlacement": {
             "mainApiSelectable": false,
-            "imageGenSelectable": true,
+            "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0,
@@ -1699,9 +1726,16 @@
             ],
             "userHint": "GPT Image 1.5 is best for image generation."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "deprecated"
+          ],
           "source": "https://developers.openai.com/api/docs/models",
-          "description": "Current OpenAI image generation model."
+          "description": "Current OpenAI image generation model.",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official catalogue lists GPT-Image-1.5 as Deprecated (verified 2026-11-07).",
+          "hiddenAt": "2026-11-07",
+          "lastVerified": "2026-11-07"
         },
         "gpt-image-1-mini": {
           "label": "GPT Image 1 mini",
@@ -1713,12 +1747,12 @@
           "chatRole": "not-chat",
           "uiPlacement": {
             "mainApiSelectable": false,
-            "imageGenSelectable": true,
+            "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costUnit": "unknown",
           "capabilities": {
@@ -1763,10 +1797,15 @@
             "userHint": "GPT Image 1 mini is best for image generation."
           },
           "riskFlags": [
-            "unverified"
+            "deprecated"
           ],
           "source": "https://developers.openai.com/api/docs/models",
-          "description": "Cost-efficient image generation."
+          "description": "Cost-efficient image generation.",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official catalogue lists GPT-Image-1 mini as Deprecated (verified 2026-11-07).",
+          "hiddenAt": "2026-11-07",
+          "lastVerified": "2026-11-07"
         },
         "gpt-4o-mini-tts": {
           "label": "GPT-4o mini TTS",
@@ -1781,9 +1820,9 @@
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
-            "ttsSelectable": true,
+            "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costUnit": "unknown",
           "capabilities": {
@@ -1829,11 +1868,16 @@
             "userHint": "GPT-4o mini TTS is best for speech synthesis."
           },
           "riskFlags": [
-            "unverified"
+            "deprecated"
           ],
           "source": "https://developers.openai.com/api/docs/models",
           "note": "current OpenAI TTS default",
-          "addedAt": "2026-08-23"
+          "addedAt": "2026-08-23",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official catalogue lists GPT-4o mini TTS as Deprecated (verified 2026-11-07).",
+          "hiddenAt": "2026-11-07",
+          "lastVerified": "2026-11-07"
         },
         "gpt-6-astra": {
           "label": "GPT-6 Astra",
@@ -1921,9 +1965,6 @@
             "capabilitiesSelectable": true
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": true,
@@ -1960,10 +2001,13 @@
             "summary": "OpenAI's fast image generation/editing model for everyday workflows.",
             "userHint": "Fast everyday image model."
           },
-          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://llmgateway.io/models/gpt-image-2-5-flare",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "addedAt": "2026-09-21"
         },
         "gpt-image-2.5-sunburst": {
           "label": "GPT Image 2.5 Sunburst",
@@ -1984,9 +2028,6 @@
             "capabilitiesSelectable": true
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": true,
@@ -2023,10 +2064,1485 @@
             "summary": "OpenAI's most capable image generation and editing model, precise edits.",
             "userHint": "Top-tier image model for precise edits."
           },
-          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://llmgateway.io/models/gpt-image-2-5-sunburst",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "Released 2026-09-08. LLM Gateway lists OpenAI/Azure at $5/M text-in, $30/M image-out tokens - awaiting official pricing page confirmation, kept unverified.",
+          "addedAt": "2026-09-21"
+        },
+        "gpt-6-sol": {
+          "label": "GPT-6 Sol",
+          "emoji": "👁",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 10,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "maxOutput": 128000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "default answer-engine tier of GPT-6",
+            "permanent 50% price cut vs GPT-5.6 Sol",
+            "1M context",
+            "cached input at 0.2x"
+          ],
+          "advice": {
+            "summary": "GPT-6 Sol - GPT-6 family workhorse.",
+            "recommendedFor": [
+              "default answer-engine tier of GPT-6",
+              "permanent 50% price cut vs GPT-5.6 Sol",
+              "1M context",
+              "cached input at 0.2x"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "GPT-6 Sol is best for flagship-quality work at half the previous Sol price."
+          },
+          "riskFlags": [],
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "releaseDate": "2026-09-22",
+          "costCachedIn": 0.4
+        },
+        "gpt-6-luna": {
+          "label": "GPT-6 Luna",
+          "emoji": "👁",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0.1,
+          "costOut": 0.5,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "maxOutput": 64000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "ultra-cheap GPT-6 tier at $0.10/M input",
+            "matches Claude Haiku 5.5",
+            "1M context",
+            "high-volume batch work"
+          ],
+          "advice": {
+            "summary": "GPT-6 Luna - ultra-cheap GPT-6 tier.",
+            "recommendedFor": [
+              "ultra-cheap GPT-6 tier at $0.10/M input",
+              "matches Claude Haiku 5.5",
+              "1M context",
+              "high-volume batch work"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "GPT-6 Luna is best for high-volume tasks needing GPT-6 quality at minimal cost."
+          },
+          "riskFlags": [],
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "releaseDate": "2026-09-22",
+          "costCachedIn": 0.02
+        },
+        "gpt-6.1-sol": {
+          "label": "GPT-6.1 Sol",
+          "emoji": "👁",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 10,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "maxOutput": 128000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "GPT-6.1 refresh of Sol",
+            "same $2/$10 as GPT-6 Sol",
+            "10x cheaper cached input (0.10)",
+            "1M context"
+          ],
+          "advice": {
+            "summary": "GPT-6.1 Sol — refreshed GPT-6 workhorse at unchanged $2/$10, with much cheaper cache reads.",
+            "recommendedFor": [
+              "Flagship reasoning",
+              "Coding",
+              "Long document work",
+              "Cache-heavy agent loops"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "GPT-6.1 Sol costs the same as GPT-6 Sol but cuts cached input from $0.20 to $0.10."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-10-19",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "releaseDate": "2026-10-01",
+          "costCachedIn": 0.1
+        },
+        "gpt-6.1-terra": {
+          "label": "GPT-6.1 Terra",
+          "emoji": "👁",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 1,
+          "costOut": 5,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1050000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true,
+            "webSearch": true
+          },
+          "strengths": [
+            "Half the price of GPT-6.1 Sol ($1/$5 vs $2/$10)",
+            "Computer-use focused refresh",
+            "Official launch 2026-10-26"
+          ],
+          "advice": {
+            "summary": "GPT-6.1 Terra = Sol quality at half price ($1/$5 per M); launched 26 Oct 2026.",
+            "recommendedFor": [
+              "High-volume agent loops",
+              "Computer use",
+              "Cost-sensitive coding"
+            ],
+            "avoidFor": [
+              "Fastest-latency needs (Sol tier is speed-optimised)"
+            ],
+            "userHint": "GPT-6.1 Terra = Sol quality at half price ($1/$5 per M); launched 26 Oct 2026."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openai.com/index/introducing-gpt-6-1-terra/",
+          "releaseDate": "2026-10-26",
+          "costCachedIn": 0.05
+        },
+        "gpt-6.1-terra-pro": {
+          "label": "GPT-6.1 Terra Pro",
+          "emoji": "👁",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 1,
+          "costOut": 5,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1050000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true,
+            "webSearch": true
+          },
+          "strengths": [
+            "Terra Pro tier",
+            "Priority processing variant",
+            "Per OpenRouter live listing 2026-11-07"
+          ],
+          "advice": {
+            "summary": "Terra Pro tier per OpenRouter live listing; verify against OpenAI rate card before production commits.",
+            "recommendedFor": [
+              "Production workloads on Terra tier"
+            ],
+            "avoidFor": [
+              "Price-sensitive bulk runs (use gpt-6.1-terra)"
+            ],
+            "userHint": "Terra Pro tier per OpenRouter live listing; verify against OpenAI rate card before production commits."
+          },
+          "riskFlags": [
+            "non-existent",
+            "deprecated"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-26",
+          "costCachedIn": 0.05,
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Not present in the current official OpenAI model catalogue; never selectable.",
+          "hiddenAt": "2026-11-07",
+          "chatSelectable": false
+        },
+        "gpt-image-2.6-sunburst": {
+          "label": "GPT-Image-2.6 Sunburst",
+          "emoji": "🎨",
+          "family": "gpt-image",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_image",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": true,
+            "imageToImage": true,
+            "inpainting": false,
+            "imageOut": true,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Official image-generation + editing model, detailed visual work (developers.openai.com catalogue, verified 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Current OpenAI image flagship for detailed visual work.",
+            "recommendedFor": [
+              "Detailed image generation",
+              "Precise editing"
+            ],
+            "avoidFor": [
+              "Bulk low-cost iteration (use Flare)"
+            ],
+            "userHint": "Highest-fidelity OpenAI image model."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-image-2.6-flare": {
+          "label": "GPT-Image-2.6 Flare",
+          "emoji": "🎨",
+          "family": "gpt-image",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_image",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": true,
+            "imageToImage": true,
+            "inpainting": false,
+            "imageOut": true,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Fast-iteration image model (developers.openai.com catalogue, verified 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Fast, cheaper OpenAI image model for iteration.",
+            "recommendedFor": [
+              "Drafting",
+              "Fast iteration"
+            ],
+            "avoidFor": [
+              "Final high-detail artwork"
+            ],
+            "userHint": "Fast OpenAI image model."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-live-1": {
+          "label": "GPT-Live 1",
+          "emoji": "🎙",
+          "family": "gpt-live",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$",
+          "costIn": 0.05,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Premier natural expressive voice conversations with smooth interruption handling",
+            "Billed per second, no per-minute rounding ($0.05/min, official rate card 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Newest OpenAI voice-conversation model; replaces GPT-Realtime 1.x for live agents.",
+            "recommendedFor": [
+              "Voice agents",
+              "Live conversation"
+            ],
+            "avoidFor": [
+              "Batch TTS (use gpt-4o-mini-tts successor / audio models)"
+            ],
+            "userHint": "OpenAI flagship live voice model."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing"
+        },
+        "gpt-realtime-2.1": {
+          "label": "GPT-Realtime 2.1",
+          "emoji": "🎙",
+          "family": "gpt-realtime",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Reasoning realtime model with tool use (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Realtime reasoning model with tool use.",
+            "recommendedFor": [
+              "Voice agents that call tools"
+            ],
+            "avoidFor": [
+              "Simple transcription"
+            ],
+            "userHint": "Realtime + tools."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-realtime-2.1-mini": {
+          "label": "GPT-Realtime 2.1 Mini",
+          "emoji": "🎙",
+          "family": "gpt-realtime",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Cost-efficient realtime reasoning with tool use (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Cheaper realtime reasoning tier.",
+            "recommendedFor": [
+              "High-volume voice agents"
+            ],
+            "avoidFor": [
+              "Lowest-latency live chat"
+            ],
+            "userHint": "Budget realtime model."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-realtime-2": {
+          "label": "GPT-Realtime 2",
+          "emoji": "🎙",
+          "family": "gpt-realtime",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Previous realtime reasoning generation, still served (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Realtime 2 — superseded by 2.1 but still available.",
+            "recommendedFor": [
+              "Pinned legacy voice agents"
+            ],
+            "avoidFor": [
+              "New builds (prefer 2.1)"
+            ],
+            "userHint": "Realtime 2 generation."
+          },
+          "riskFlags": [
+            "legacy"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-realtime-translate": {
+          "label": "GPT-Realtime Translate",
+          "emoji": "🌐",
+          "family": "gpt-realtime",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Streaming speech-to-speech translation (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Live speech-to-speech translation.",
+            "recommendedFor": [
+              "Interpretation",
+              "Live translation"
+            ],
+            "avoidFor": [
+              "Text-only translation"
+            ],
+            "userHint": "Streaming voice translation."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-live-transcribe": {
+          "label": "GPT-Live Transcribe",
+          "emoji": "📝",
+          "family": "gpt-transcribe",
+          "categories": [
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": true,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Low-latency realtime transcription (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Low-latency live STT replacing GPT-4o transcribe line.",
+            "recommendedFor": [
+              "Live captions",
+              "Realtime STT"
+            ],
+            "avoidFor": [
+              "Offline bulk transcription"
+            ],
+            "userHint": "Fast live transcription."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-realtime-whisper": {
+          "label": "GPT-Realtime Whisper",
+          "emoji": "📝",
+          "family": "whisper",
+          "categories": [
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": true,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Streaming speech-to-text on the Whisper line (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Whisper-line realtime STT.",
+            "recommendedFor": [
+              "Streaming transcription"
+            ],
+            "avoidFor": [
+              "Diarisation"
+            ],
+            "userHint": "Streaming Whisper."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-audio-1.5": {
+          "label": "GPT-Audio 1.5",
+          "emoji": "🔊",
+          "family": "gpt-audio",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": true,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Audio in / audio out via Chat Completions (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Chat-Completions-based voice model.",
+            "recommendedFor": [
+              "Simple voice chat"
+            ],
+            "avoidFor": [
+              "Lowest latency (use gpt-live-1)"
+            ],
+            "userHint": "Audio models on Chat Completions."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-transcribe": {
+          "label": "GPT-Transcribe",
+          "emoji": "📝",
+          "family": "gpt-transcribe",
+          "categories": [
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_minute",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": true,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "High-accuracy file + realtime input transcription (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Current file transcription model.",
+            "recommendedFor": [
+              "File transcription"
+            ],
+            "avoidFor": [
+              "Diarisation"
+            ],
+            "userHint": "High-accuracy STT."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/models/all"
+        },
+        "gpt-6-cyber": {
+          "label": "GPT-6 Cyber (Daybreak)",
+          "emoji": "🛡",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$$$",
+          "costIn": 20,
+          "costOut": 100,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": true,
+            "jsonMode": false,
+            "streaming": true,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Authorised vulnerability research / fix verification",
+            "Official price $20 in / $100 out per 1M (rate card 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Defensive cyber model for authorised testing.",
+            "recommendedFor": [
+              "Security review",
+              "Vuln reproduction"
+            ],
+            "avoidFor": [
+              "General chat (expensive)"
+            ],
+            "userHint": "Cyber-specialised frontier model."
+          },
+          "riskFlags": [
+            "restricted"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "contextWindow": 1050000
+        },
+        "gpt-5.6-cyber": {
+          "label": "GPT-5.6 Cyber",
+          "emoji": "🛡",
+          "family": "gpt-5.6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$$",
+          "costIn": 12.5,
+          "costOut": 75,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": true,
+            "jsonMode": false,
+            "streaming": true,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Previous-gen cyber model, still available (rate card 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Previous cyber generation.",
+            "recommendedFor": [
+              "Pinned security workflows"
+            ],
+            "avoidFor": [
+              "New builds (prefer GPT-6 Cyber)"
+            ],
+            "userHint": "Previous cyber model."
+          },
+          "riskFlags": [
+            "restricted",
+            "legacy"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "contextWindow": 400000
+        },
+        "gpt-6-astra-law": {
+          "label": "GPT-6 Astra for Law",
+          "emoji": "⚖",
+          "family": "gpt-6",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$$",
+          "costIn": 10,
+          "costOut": 50,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": true,
+            "writing": true,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": true,
+            "jsonMode": false,
+            "streaming": true,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Legal-tuned Astra configuration, $10/$50 promotional through 31 Dec 2026 (rate card 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Legal configuration of GPT-6 Astra.",
+            "recommendedFor": [
+              "Legal drafting/review"
+            ],
+            "avoidFor": [
+              "General tasks (use Astra)"
+            ],
+            "userHint": "Law-tuned flagship."
+          },
+          "riskFlags": [
+            "restricted"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "contextWindow": 1050000
+        },
+        "gpt-6-rosalind": {
+          "label": "GPT-6 Rosalind",
+          "emoji": "🧬",
+          "family": "gpt-rosalind",
+          "categories": [
+            "specialized"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$$$",
+          "costIn": 15,
+          "costOut": 75,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": true,
+            "jsonMode": false,
+            "streaming": true,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Life-sciences reasoning, approved organisations only; $15/$75 per 1M (rate card 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Life-sciences model — access limited to approved research orgs.",
+            "recommendedFor": [
+              "Approved life-science research"
+            ],
+            "avoidFor": [
+              "Anyone outside the trusted-access programme"
+            ],
+            "userHint": "Restricted life-sciences model."
+          },
+          "riskFlags": [
+            "restricted"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "contextWindow": 200000
         }
       },
       "endpoint": "https://api.openai.com/v1",
@@ -2190,7 +3706,7 @@
           "costOut": 5,
           "costUnit": "per_1m_tokens",
           "contextWindow": 200000,
-          "maxOutput": 8192,
+          "maxOutput": 64000,
           "capabilities": {
             "textIn": true,
             "imageIn": true,
@@ -2225,7 +3741,7 @@
             "userHint": "Best when speed and cost matter most."
           },
           "riskFlags": [],
-          "lastVerified": "2026-03-30",
+          "lastVerified": "2026-10-14",
           "source": "https://platform.claude.com/docs/en/about-claude/models/overview"
         },
         "claude-opus-4-5": {
@@ -2643,6 +4159,195 @@
           "releaseDate": "2026-09-01",
           "description": "Latest GA Claude model (Sep 1 2026). Mythos-class frontier tier above Opus.",
           "costCachedIn": 0.25
+        },
+        "claude-opus-5-5": {
+          "label": "Claude Opus 5.5",
+          "emoji": "🧠",
+          "family": "claude-5",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$$$",
+          "costIn": 4,
+          "costOut": 20,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 200000,
+          "maxOutput": 32000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "webSearch": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "strongest reasoning",
+            "coding",
+            "agentic workflows",
+            "professional work",
+            "newest flagship"
+          ],
+          "advice": {
+            "summary": "Newest flagship — top-tier reasoning and coding.",
+            "recommendedFor": [
+              "Professional work",
+              "Coding",
+              "Analysis",
+              "Daily complex tasks"
+            ],
+            "avoidFor": [
+              "Budget workloads",
+              "Ultra-cheap tasks"
+            ],
+            "userHint": "Latest flagship model. Best when quality matters most."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-10-19",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        "claude-sonnet-5-5": {
+          "label": "Claude Sonnet 5.5",
+          "emoji": "👁",
+          "family": "claude-5.5",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 10,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "maxOutput": 64000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "near-Opus 5.5 benchmark scores at Sonnet price",
+            "1M context window",
+            "halved cache-read price $0.10/M",
+            "strong agentic/coding performance"
+          ],
+          "advice": {
+            "summary": "Claude Sonnet 5.5 - everyday flagship workhorse.",
+            "recommendedFor": [
+              "near-Opus 5.5 benchmark scores at Sonnet price",
+              "1M context window",
+              "halved cache-read price $0.10/M",
+              "strong agentic/coding performance"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "Claude Sonnet 5.5 is best for near-flagship quality at mid-tier price."
+          },
+          "riskFlags": [],
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "releaseDate": "2026-09-28",
+          "costCachedIn": 0.1
+        },
+        "claude-haiku-5-5": {
+          "label": "Claude Haiku 5.5",
+          "emoji": "👁",
+          "family": "claude-5.5",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0.1,
+          "costOut": 0.5,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 200000,
+          "maxOutput": 32000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "90% cheaper than Haiku 4.5 for prompts up to 100K",
+            "matches GPT-6 Luna pricing",
+            "fast responses for utility work",
+            "same Claude 5.5 family alignment"
+          ],
+          "advice": {
+            "summary": "Claude Haiku 5.5 - ultra-cheap fast utility tier.",
+            "recommendedFor": [
+              "90% cheaper than Haiku 4.5 for prompts up to 100K",
+              "matches GPT-6 Luna pricing",
+              "fast responses for utility work",
+              "same Claude 5.5 family alignment"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "Claude Haiku 5.5 is best for high-volume utility tasks at $0.10/M input."
+          },
+          "riskFlags": [],
+          "source": "https://docs.anthropic.com/en/docs/about-claude/models",
+          "releaseDate": "2026-10-07",
+          "costCachedIn": 0.025
         }
       },
       "endpoint": "https://api.anthropic.com/v1",
@@ -2663,9 +4368,9 @@
           "categories": [
             "chat"
           ],
-          "chatRole": "primary",
+          "chatRole": "not-chat",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -2715,9 +4420,16 @@
             ],
             "userHint": "Best Google model for demanding or multimodal tasks."
           },
-          "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://ai.google.dev/gemini-api/docs/models"
+          "riskFlags": [
+            "deprecated"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official Google docs mark Gemini 2.5 Pro deprecated; migrate to Gemini 3.8 Flash.",
+          "hiddenAt": "2026-11-07",
+          "chatSelectable": false
         },
         "gemini-2.5-flash": {
           "label": "Gemini 2.5 Flash",
@@ -2726,9 +4438,9 @@
           "categories": [
             "chat"
           ],
-          "chatRole": "primary",
+          "chatRole": "not-chat",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -2777,9 +4489,16 @@
             ],
             "userHint": "Best value Google model for mixed file and media work."
           },
-          "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://ai.google.dev/gemini-api/docs/models"
+          "riskFlags": [
+            "deprecated"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models",
+          "visible": false,
+          "hidden": true,
+          "hiddenReason": "Official Google docs mark Gemini 2.5 Flash deprecated; migrate to Gemini 3.5 Flash-Lite.",
+          "hiddenAt": "2026-11-07",
+          "chatSelectable": false
         },
         "gemini-2.0-flash": {
           "label": "Gemini 2.0 Flash",
@@ -3287,7 +5006,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -3334,7 +5053,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -3376,7 +5095,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 1.5,
@@ -3430,7 +5149,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -3474,7 +5193,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -3520,7 +5239,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -3566,7 +5285,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -3654,7 +5373,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -4440,9 +6159,6 @@
             "visionSelectable": false
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": false,
@@ -4479,10 +6195,13 @@
             "summary": "Default Live API model for low-latency voice agents without reasoning delays.",
             "userHint": "Default Live API model for low-latency voice agents without reasoning delays."
           },
-          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://ai.google.dev/gemini-api/docs/models",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "addedAt": "2026-09-21"
         },
         "gemini-3.8-live-extended-thinking": {
           "label": "Gemini 3.8 Live Extended Thinking",
@@ -4502,9 +6221,6 @@
             "visionSelectable": false
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": false,
@@ -4541,10 +6257,13 @@
             "summary": "High-reasoning Live API model for voice interactions.",
             "userHint": "High-reasoning Live API model for voice interactions."
           },
-          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://ai.google.dev/gemini-api/docs/models",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "New Stable on official Gemini models page (Sep 2026). Pricing not yet published - unverified.",
+          "addedAt": "2026-09-21"
         },
         "gemini-3.5-transcribe": {
           "label": "Gemini 3.5 Transcribe",
@@ -4564,9 +6283,6 @@
             "visionSelectable": false
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": false,
@@ -4604,10 +6320,13 @@
             "summary": "Low-latency STT with utterance-based language detection, diarization, word timestamps.",
             "userHint": "Google STT with diarization."
           },
-          "note": "New Stable on official Gemini models page. Pricing not yet verified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://ai.google.dev/gemini-api/docs/models",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "New Stable on official Gemini models page. Pricing not yet verified.",
+          "addedAt": "2026-09-21"
         },
         "gemini-omni-1.1-flash": {
           "label": "Gemini Omni Flash",
@@ -4627,9 +6346,6 @@
             "visionSelectable": false
           },
           "costUnit": "unknown",
-          "riskFlags": [
-            "unverified"
-          ],
           "capabilities": {
             "textIn": true,
             "imageIn": true,
@@ -4667,10 +6383,582 @@
             "summary": "Fast video generation, editing, keyframe interpolation and extension with native audio.",
             "userHint": "New Omni-series video model."
           },
-          "note": "New Omni series on official Gemini models page (endpoint gemini-omni-1.1-flash). Pricing not yet verified.",
+          "riskFlags": [
+            "unverified"
+          ],
+          "lastVerified": "2026-09-21",
           "source": "https://ai.google.dev/gemini-api/docs/models",
-          "addedAt": "2026-09-21",
-          "lastVerified": "2026-09-21"
+          "note": "New Omni series on official Gemini models page (endpoint gemini-omni-1.1-flash). Pricing not yet verified.",
+          "addedAt": "2026-09-21"
+        },
+        "gemini-4-argon": {
+          "label": "Gemini 4 Argon",
+          "emoji": "👁",
+          "family": "gemini-4",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 10,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "New Gemini 4 family",
+            "$2/$10 per M",
+            "Live on OpenRouter 2026-11-07"
+          ],
+          "advice": {
+            "summary": "Gemini 4 Argon — first Gemini 4 generation model, $2/$10 per M.",
+            "recommendedFor": [
+              "Flagship multimodal chat",
+              "Long-context work"
+            ],
+            "avoidFor": [],
+            "userHint": "Gemini 4 Argon — first Gemini 4 generation model, $2/$10 per M."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-13",
+          "costCachedIn": 0.1
+        },
+        "gemini-omni-1.2-flash": {
+          "label": "Gemini Omni 1.2 Flash",
+          "emoji": "👁",
+          "family": "gemini-omni",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 1.5,
+          "costOut": 9,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 131072,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": true,
+            "imageToVideo": true,
+            "videoToVideo": true,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": true,
+            "reasoning": true,
+            "writing": false,
+            "coding": false,
+            "visionChat": true,
+            "webSearch": false,
+            "structuredOutput": false,
+            "streaming": true
+          },
+          "strengths": [
+            "Omni real-time multimodal line",
+            "$1.50/$9 per M",
+            "Released 2026-11-05"
+          ],
+          "advice": {
+            "summary": "Omni 1.2 Flash updates the omni line (1.1 -> 1.2), live since 5 Nov 2026.",
+            "recommendedFor": [
+              "Real-time voice/video sessions"
+            ],
+            "avoidFor": [
+              "Cheap bulk text (use gemini-3.8-flash)"
+            ],
+            "userHint": "Omni 1.2 Flash updates the omni line (1.1 -> 1.2), live since 5 Nov 2026."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-11-05"
+        },
+        "gemini-nano-banana-2.1": {
+          "label": "Nano Banana 2.1",
+          "emoji": "🎨",
+          "family": "nano-banana",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costTier": "$$",
+          "costIn": 1.5,
+          "costOut": 7.5,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 65536,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": false,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "Google image generation line",
+            "Token-priced $1.50/$7.50 per M",
+            "Released 2026-10-06"
+          ],
+          "advice": {
+            "summary": "Nano Banana 2.1 — Google image-gen, priced per token on OpenRouter.",
+            "recommendedFor": [
+              "Image generation via Gemini"
+            ],
+            "avoidFor": [
+              "Chat workloads"
+            ],
+            "userHint": "Nano Banana 2.1 — Google image-gen, priced per token on OpenRouter."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-06"
+        },
+        "gemini-3.8-flash-tts": {
+          "label": "Gemini 3.8 Flash TTS",
+          "emoji": "🎤",
+          "family": "gemini-3.8",
+          "categories": [
+            "tts"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_1k_chars",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": false,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": true
+          },
+          "strengths": [
+            "Flagship studio-grade TTS: expressive acting, voice design + voice replication (official Gemini catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Google's best TTS — replaces Gemini 3.1 Flash TTS preview.",
+            "recommendedFor": [
+              "Narration",
+              "Voice design"
+            ],
+            "avoidFor": [
+              "High-volume cheap TTS (use Flash-Lite TTS)"
+            ],
+            "userHint": "Studio-grade Google voice."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models"
+        },
+        "gemini-3.8-flash-lite-tts": {
+          "label": "Gemini 3.8 Flash-Lite TTS",
+          "emoji": "🎤",
+          "family": "gemini-3.8",
+          "categories": [
+            "tts"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_1k_chars",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": false,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": true
+          },
+          "strengths": [
+            "Fast, cost-efficient TTS for high-volume production and realtime cascades (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Cheap, fast Google TTS.",
+            "recommendedFor": [
+              "Bulk TTS",
+              "Realtime voice cascades"
+            ],
+            "avoidFor": [
+              "Expressive acting"
+            ],
+            "userHint": "Budget Google voice."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models"
+        },
+        "gemini-3.5-live-translate-preview": {
+          "label": "Gemini 3.5 Live Translate",
+          "emoji": "🌐",
+          "family": "gemini-3.5",
+          "categories": [
+            "tts",
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": true,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": true,
+            "speechToText": true,
+            "audioOut": true,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Low-latency realtime speech-to-speech translation, 70+ languages (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Live speech translation across 70+ languages.",
+            "recommendedFor": [
+              "Interpretation",
+              "Live translation"
+            ],
+            "avoidFor": [
+              "Text translation"
+            ],
+            "userHint": "Realtime voice translation."
+          },
+          "riskFlags": [
+            "preview"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models"
+        },
+        "gemini-3.5-transcribe-live": {
+          "label": "Gemini 3.5 Transcribe Live",
+          "emoji": "📝",
+          "family": "gemini-3.5",
+          "categories": [
+            "stt"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": true,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_1m_tokens",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": false,
+            "imageToImage": false,
+            "inpainting": false,
+            "imageOut": false,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": true,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": true,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Live variant of Gemini 3.5 Transcribe — diarisation + word timestamps (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "Live STT with diarisation.",
+            "recommendedFor": [
+              "Meeting transcription"
+            ],
+            "avoidFor": [
+              "Offline batch"
+            ],
+            "userHint": "Live transcription endpoint."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models"
+        },
+        "gemini-2.5-flash-image": {
+          "label": "Nano Banana (Gemini 2.5 Flash Image)",
+          "emoji": "🍌",
+          "family": "gemini-2.5",
+          "categories": [
+            "image_generation"
+          ],
+          "chatRole": "not-chat",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": true,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false,
+            "capabilitiesSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0,
+          "costOut": 0,
+          "costUnit": "per_image",
+          "capabilities": {
+            "textIn": false,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": false,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "musicGeneration": false,
+            "textToImage": true,
+            "imageToImage": true,
+            "inpainting": false,
+            "imageOut": true,
+            "textToVideo": false,
+            "imageToVideo": false,
+            "videoToVideo": false,
+            "textToMusic": false,
+            "musicOut": false,
+            "textToSpeech": false,
+            "speechToText": false,
+            "audioOut": false,
+            "reasoning": false,
+            "writing": false,
+            "coding": false,
+            "visionChat": false,
+            "webSearch": false,
+            "structuredOutput": false,
+            "jsonMode": false,
+            "streaming": false,
+            "batchApi": false,
+            "multilingual": false,
+            "videoOut": false,
+            "audioSync": false,
+            "voiceCloning": false
+          },
+          "strengths": [
+            "Legacy Gemini 2.5 image model, still served (official catalogue 2026-11-07)"
+          ],
+          "advice": {
+            "summary": "First-gen Nano Banana, still available for pinned workflows.",
+            "recommendedFor": [
+              "Legacy pipelines"
+            ],
+            "avoidFor": [
+              "New builds (use Nano Banana 2.1)"
+            ],
+            "userHint": "First-gen Nano Banana."
+          },
+          "riskFlags": [
+            "legacy"
+          ],
+          "lastVerified": "2026-11-07",
+          "source": "https://ai.google.dev/gemini-api/docs/models"
         }
       },
       "endpoint": "https://generativelanguage.googleapis.com/v1beta",
@@ -4699,7 +6987,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.27,
@@ -4764,7 +7052,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.14,
@@ -4829,7 +7117,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.435,
@@ -4869,7 +7157,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -4919,13 +7207,78 @@
             ],
             "userHint": "DeepSeek V4.1 Flash is best for reasoning."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "deprecated"
+          ],
           "lastVerified": "2026-09-14",
           "source": "https://api-docs.deepseek.com/quick_start/pricing",
           "apiName": "deepseek-flash",
           "description": "DeepSeek-V4.1-Flash — 552B sparse MoE (8B active). VISION-CAPABLE. 1M ctx, 384K max output. Official API model name is 'deepseek-flash'. $0.15/$0.60 off-peak, $0.30/$1.20 peak.",
+          "hidden": true,
+          "hiddenReason": "Superseded by official DeepSeek V4.1 Flash-1017 model record.",
           "costInOffPeak": 0.15,
-          "costOutOffPeak": 0.6
+          "costOutOffPeak": 0.6,
+          "visible": false,
+          "chatSelectable": false
+        },
+        "deepseek-v4.1-flash-1017": {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "emoji": "👁",
+          "family": "deepseek-v4.1",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0.15,
+          "costOut": 0.6,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "webSearch": false,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true,
+            "videoIn": false
+          },
+          "strengths": [
+            "Official canonical snapshot (api-docs.deepseek.com)",
+            "$0.15/$0.60 per M",
+            "Callable id: deepseek-flash alias"
+          ],
+          "advice": {
+            "summary": "DeepSeek official: deepseek-flash is served by V4.1-Flash-1017; legacy flash names retired 2026-11-07 verified.",
+            "recommendedFor": [
+              "Ultra-budget chat + coding",
+              "High-volume agents"
+            ],
+            "avoidFor": [
+              "Frontier reasoning tasks"
+            ],
+            "userHint": "DeepSeek official: deepseek-flash is served by V4.1-Flash-1017; legacy flash names retired 2026-11-07 verified."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing",
+          "releaseDate": "2026-10-17"
         }
       },
       "endpoint": "https://api.deepseek.com/v1",
@@ -5621,7 +7974,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.1,
@@ -5781,7 +8134,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 2.5,
@@ -5842,7 +8195,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.1,
@@ -5901,7 +8254,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.05,
@@ -5960,7 +8313,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.1,
@@ -6082,7 +8435,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.05,
@@ -6141,7 +8494,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0,
@@ -6192,7 +8545,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": true,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -6287,6 +8640,8 @@
             "capabilitiesSelectable": true
           },
           "costTier": "$",
+          "costIn": 0.15,
+          "costOut": 0.5,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1000000,
           "maxOutput": 131072,
@@ -6324,12 +8679,10 @@
             "userHint": "Best Z.AI choice when speed and vision matter."
           },
           "riskFlags": [],
+          "lastVerified": "2026-09-18",
           "source": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
           "releaseDate": "2026-09",
-          "hidden": false,
-          "costIn": 0.15,
-          "costOut": 0.5,
-          "lastVerified": "2026-09-18"
+          "hidden": false
         },
         "glm-5v-turbo": {
           "label": "glm-5v-turbo",
@@ -6525,6 +8878,8 @@
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
+          "costIn": 0.37,
+          "costOut": 1.25,
           "costUnit": "per_1m_tokens",
           "contextWindow": 1000000,
           "maxOutput": 131072,
@@ -6564,12 +8919,127 @@
           "riskFlags": [
             "restricted"
           ],
+          "lastVerified": "2026-09-18",
           "source": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
           "releaseDate": "2026-09",
-          "hidden": false,
+          "hidden": false
+        },
+        "glm-5.3-prime": {
+          "label": "GLM-5.3 Prime",
+          "emoji": "⚡",
+          "family": "glm-5.3",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": false
+          },
+          "costTier": "$$",
+          "costIn": 2.8,
+          "costOut": 8.8,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": false,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": false,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "Premium GLM-5.3 tier",
+            "$2.80/$8.80 per M",
+            "Released 2026-09-23"
+          ],
+          "advice": {
+            "summary": "GLM-5.3 Prime — premium tier above GLM-5.3, $2.80/$8.80 per M.",
+            "recommendedFor": [
+              "Frontier agentic coding",
+              "Complex reasoning"
+            ],
+            "avoidFor": [
+              "Ultra-budget runs (use glm-5.3-flash)"
+            ],
+            "userHint": "GLM-5.3 Prime — premium tier above GLM-5.3, $2.80/$8.80 per M."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-09-23",
+          "costCachedIn": 0.56
+        },
+        "glm-5.3-flashx-legal": {
+          "label": "GLM-5.3 FlashX Legal",
+          "emoji": "📦",
+          "family": "glm-5.3",
+          "categories": [
+            "specialized"
+          ],
+          "chatRole": "specialized",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
           "costIn": 0.37,
           "costOut": 1.25,
-          "lastVerified": "2026-09-18"
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "Legal-vertical FlashX",
+            "$0.37/$1.25 per M",
+            "Released 2026-11-02"
+          ],
+          "advice": {
+            "summary": "GLM-5.3 FlashX Legal — legal-domain specialist, live since 2 Nov 2026.",
+            "recommendedFor": [
+              "Legal document drafting + review"
+            ],
+            "avoidFor": [
+              "General chat (use glm-5.3-flash)"
+            ],
+            "userHint": "GLM-5.3 FlashX Legal — legal-domain specialist, live since 2 Nov 2026."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-11-02",
+          "costCachedIn": 0.08
         }
       },
       "endpoint": "https://api.z.ai/api/paas/v4",
@@ -6676,7 +9146,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.3,
@@ -6860,7 +9330,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.2,
@@ -6973,7 +9443,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -7022,7 +9492,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-08-03",
-          "source": "https://x.ai/api"
+          "source": "https://x.ai/api",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "grok-build-0.1": {
           "label": "Grok Build 0.1",
@@ -7039,7 +9512,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 5,
@@ -7089,7 +9562,7 @@
             "musicGenSelectable": true,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0,
@@ -7150,7 +9623,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -7188,7 +9661,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -7233,7 +9706,10 @@
           "lastVerified": "2026-09-21",
           "source": "https://docs.x.ai/developers/models",
           "endpoint": "/chat/completions",
-          "note": "Below 200K input: $2 in / $6 out, $0.50 cached in (docs.x.ai; BenchLM, aipricing.guru, mem0 agree)."
+          "note": "Below 200K input: $2 in / $6 out, $0.50 cached in (docs.x.ai; BenchLM, aipricing.guru, mem0 agree).",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "grok-imagine-image-2.0": {
           "label": "Grok Imagine Image 2.0",
@@ -7300,6 +9776,74 @@
           "source": "https://docs.x.ai/developers/models",
           "note": "official docs.x.ai images/generation",
           "addedAt": "2026-08-23"
+        },
+        "grok-4.7": {
+          "label": "Grok 4.7",
+          "emoji": "👁",
+          "family": "grok-4",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": false,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 6,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 500000,
+          "maxOutput": 100000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": true,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": true
+          },
+          "strengths": [
+            "xAI current flagship (Sep 21 2026)",
+            "most capable Grok built",
+            "cached input $0.50/M",
+            "1.1x multiplier tiers above 200K prompt"
+          ],
+          "advice": {
+            "summary": "Grok 4.7 - xAI flagship.",
+            "recommendedFor": [
+              "xAI current flagship (Sep 21 2026)",
+              "most capable Grok built",
+              "cached input $0.50/M",
+              "1.1x multiplier tiers above 200K prompt"
+            ],
+            "avoidFor": [
+              "Image generation",
+              "Video generation"
+            ],
+            "userHint": "Grok 4.7 is best for everything including code per xAI docs."
+          },
+          "riskFlags": [
+            "pricing tiers >200K prompt cost 1.1x - re-verify against official docs"
+          ],
+          "source": "https://docs.x.ai/developers/models",
+          "releaseDate": "2026-09-21",
+          "costCachedIn": 0.5,
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         }
       },
       "endpoint": "https://api.x.ai/v1",
@@ -7328,7 +9872,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.15,
@@ -7391,7 +9935,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 3,
@@ -7453,7 +9997,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 2,
@@ -7516,7 +10060,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.3,
@@ -7638,7 +10182,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.5,
@@ -7697,7 +10241,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.2,
@@ -7759,7 +10303,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.15,
@@ -7819,7 +10363,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.04,
@@ -7880,7 +10424,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.1,
@@ -7941,7 +10485,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -8002,7 +10546,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -8062,7 +10606,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -8187,8 +10731,8 @@
             "visionSelectable": true
           },
           "costTier": "$",
-          "costIn": 0.4,
-          "costOut": 2,
+          "costIn": 1.5,
+          "costOut": 7.5,
           "costUnit": "per_1m_tokens",
           "contextWindow": 128000,
           "maxOutput": 32768,
@@ -8213,7 +10757,8 @@
             "userHint": "Mistral Medium 3.5 is best for vision."
           },
           "riskFlags": [],
-          "source": "https://docs.mistral.ai/models/overview",
+          "lastVerified": "2026-10-19",
+          "source": "https://mistral.ai/pricing/",
           "description": "Frontier-class multimodal model optimized for agentic and coding use cases."
         },
         "mistral-small-4-0-26-03": {
@@ -8234,8 +10779,8 @@
             "visionSelectable": false
           },
           "costTier": "$",
-          "costIn": 0.1,
-          "costOut": 0.3,
+          "costIn": 0.15,
+          "costOut": 0.6,
           "costUnit": "per_1m_tokens",
           "contextWindow": 128000,
           "maxOutput": 32768,
@@ -8257,7 +10802,8 @@
             "userHint": "Mistral Small 4 is best for tool use."
           },
           "riskFlags": [],
-          "source": "https://docs.mistral.ai/models/overview",
+          "lastVerified": "2026-10-19",
+          "source": "https://mistral.ai/pricing/",
           "description": "Hybrid model unifying instruct, reasoning, and coding in one efficient model."
         },
         "mistral-large-3-25-12": {
@@ -8278,8 +10824,8 @@
             "visionSelectable": true
           },
           "costTier": "$$",
-          "costIn": 3,
-          "costOut": 9,
+          "costIn": 0.5,
+          "costOut": 1.5,
           "costUnit": "per_1m_tokens",
           "contextWindow": 262144,
           "maxOutput": 8192,
@@ -8315,8 +10861,8 @@
             "userHint": "Current Mistral flagship. Use over mistral-large-2407."
           },
           "riskFlags": [],
-          "lastVerified": "2026-03-30",
-          "source": "https://docs.mistral.ai/getting-started/models/",
+          "lastVerified": "2026-10-19",
+          "source": "https://mistral.ai/pricing/",
           "description": ""
         },
         "ministral-3-14b-25-12": {
@@ -8338,7 +10884,7 @@
           },
           "costTier": "$",
           "costIn": 0.2,
-          "costOut": 0.6000000000000001,
+          "costOut": 0.2,
           "costUnit": "per_1m_tokens",
           "contextWindow": 128000,
           "maxOutput": 32768,
@@ -8363,7 +10909,8 @@
             "userHint": "Ministral 3 14B is best for vision."
           },
           "riskFlags": [],
-          "source": "https://docs.mistral.ai/models/overview",
+          "lastVerified": "2026-10-19",
+          "source": "https://mistral.ai/pricing/",
           "description": "Efficient text+vision generalist (Apache 2.0)."
         },
         "ministral-3-8b-25-12": {
@@ -8384,8 +10931,8 @@
             "visionSelectable": true
           },
           "costTier": "$",
-          "costIn": 0.1,
-          "costOut": 0.30000000000000004,
+          "costIn": 0.15,
+          "costOut": 0.15,
           "costUnit": "per_1m_tokens",
           "contextWindow": 128000,
           "maxOutput": 32768,
@@ -8410,8 +10957,67 @@
             "userHint": "Ministral 3 8B is best for vision."
           },
           "riskFlags": [],
-          "source": "https://docs.mistral.ai/models/overview",
+          "lastVerified": "2026-10-19",
+          "source": "https://mistral.ai/pricing/",
           "description": "Efficient text+vision generalist (Apache 2.0)."
+        },
+        "mistral-large-4-0": {
+          "label": "Mistral Large 4",
+          "emoji": "👁",
+          "family": "mistral-large",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 0.7,
+          "costOut": 2.1,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": false,
+            "toolCalling": true,
+            "imageGeneration": false,
+            "videoGeneration": false,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true
+          },
+          "strengths": [
+            "New Large generation",
+            "$0.70/$2.10 per M — big cut vs Large 3",
+            "Released 2026-10-06"
+          ],
+          "advice": {
+            "summary": "Mistral Large 4 — flagship refresh at $0.70/$2.10 per M.",
+            "recommendedFor": [
+              "EU-hosted production chat",
+              "Multilingual work"
+            ],
+            "avoidFor": [],
+            "userHint": "Mistral Large 4 — flagship refresh at $0.70/$2.10 per M."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-06",
+          "costCachedIn": 0.07
         }
       },
       "endpoint": "https://api.mistral.ai/v1",
@@ -8501,7 +11107,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.5,
@@ -8561,7 +11167,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.2,
@@ -8622,7 +11228,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.06,
@@ -8682,7 +11288,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.03,
@@ -8742,7 +11348,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.02,
@@ -8858,7 +11464,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.12,
@@ -8920,7 +11526,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 1.6,
@@ -8978,7 +11584,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.4,
@@ -9037,7 +11643,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.05,
@@ -9081,8 +11687,8 @@
           ],
           "lastVerified": "2026-08-23",
           "source": "https://www.alibabacloud.com/help/en/model-studio/developer-reference/what-is-qwen-llm",
-          "hidden": true,
-          "note": "Shutdown announced for 2026-10-10 (innfactory/EU availability tracker, 2026-10). Already hidden."
+          "note": "Shutdown announced for 2026-10-10 (innfactory/EU availability tracker, 2026-10). Already hidden.",
+          "hidden": true
         },
         "qwen-3.7-max": {
           "label": "Qwen 3.7 Max",
@@ -9209,7 +11815,7 @@
         },
         "qwen3.8-max": {
           "label": "Qwen3.8 Max",
-          "emoji": "💬",
+          "emoji": "👁",
           "family": "qwen3",
           "categories": [
             "chat"
@@ -9283,7 +11889,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.4,
@@ -9362,7 +11968,7 @@
         },
         "qwen3.8-flash": {
           "label": "Qwen3.8 Flash",
-          "emoji": "⚡",
+          "emoji": "👁",
           "family": "qwen3",
           "categories": [
             "chat",
@@ -9419,8 +12025,125 @@
             "userHint": "Best Qwen value when speed and vision matter."
           },
           "riskFlags": [],
-          "lastVerified": "2026-09-18",
+          "lastVerified": "2026-11-07",
           "source": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash"
+        },
+        "qwen3.8-max-prime": {
+          "label": "Qwen3.8 Max Prime",
+          "emoji": "👁",
+          "family": "qwen3.8",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 4,
+          "costOut": 12,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "Premium Qwen3.8 tier",
+            "$4/$12 per M",
+            "Released 2026-09-23"
+          ],
+          "advice": {
+            "summary": "Qwen3.8 Max Prime — premium tier above Qwen3.8 Max, $4/$12 per M.",
+            "recommendedFor": [
+              "Frontier reasoning",
+              "Chinese+English agentic work"
+            ],
+            "avoidFor": [
+              "Budget runs (use qwen3.8-flash)"
+            ],
+            "userHint": "Qwen3.8 Max Prime — premium tier above Qwen3.8 Max, $4/$12 per M."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-09-23",
+          "costCachedIn": 0.5
+        },
+        "qwen3.8-omni-flash": {
+          "label": "Qwen3.8 Omni Flash",
+          "emoji": "👁",
+          "family": "qwen3.8",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0.15,
+          "costOut": 0.47,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1000000,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": true,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "Omni multimodal flash tier",
+            "$0.15/$0.47 per M",
+            "Released 2026-09-21"
+          ],
+          "advice": {
+            "summary": "Qwen3.8 Omni Flash — multimodal omni at flash pricing.",
+            "recommendedFor": [
+              "Audio/video-in chat on a budget"
+            ],
+            "avoidFor": [
+              "Long-horizon reasoning"
+            ],
+            "userHint": "Qwen3.8 Omni Flash — multimodal omni at flash pricing."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-09-21",
+          "costCachedIn": 0.02
         }
       },
       "endpoint": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
@@ -9583,7 +12306,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 2,
@@ -9788,7 +12511,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -9838,7 +12561,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://docs.cohere.com/reference/about"
+          "source": "https://docs.cohere.com/reference/about",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "command-r-plus-08-2024": {
           "label": "Command R+",
@@ -9855,7 +12581,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$$",
           "costIn": 2.5,
@@ -9917,7 +12643,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.15,
@@ -9974,7 +12700,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -10007,7 +12733,10 @@
           },
           "riskFlags": [],
           "source": "https://docs.cohere.com/",
-          "description": "Cohere flagship — translation, tool use, agents, 256K context."
+          "description": "Cohere flagship — translation, tool use, agents, 256K context.",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "command-a-vision-07-2025": {
           "label": "Command A Vision",
@@ -10018,7 +12747,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -10058,7 +12787,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-09-14",
-          "source": "https://docs.cohere.com/"
+          "source": "https://docs.cohere.com/",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         }
       },
       "endpoint": "https://api.cohere.com/v2",
@@ -10270,7 +13002,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.4,
@@ -10328,7 +13060,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.5,
@@ -10386,7 +13118,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.5,
@@ -10445,7 +13177,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.7,
@@ -10672,6 +13404,65 @@
           "lastVerified": "2026-09-21",
           "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
           "note": "Standard tier $0.30/$1.20 up to 512K input, doubled above (platform.minimax.io paygo page; puter, minimax-ai.chat, morphllm agree)."
+        },
+        "minimax-m3.1-flash": {
+          "label": "MiniMax M3.1 Flash",
+          "emoji": "👁",
+          "family": "minimax-m3",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "secondary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$",
+          "costIn": 0.15,
+          "costOut": 0.6,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "M3 speed tier",
+            "$0.15/$0.60 per M",
+            "Released 2026-10-19"
+          ],
+          "advice": {
+            "summary": "MiniMax M3.1 Flash — M3 speed tier at $0.15/$0.60 per M (id per OpenRouter).",
+            "recommendedFor": [
+              "Ultra-budget agents",
+              "Chinese-market apps"
+            ],
+            "avoidFor": [
+              "Frontier reasoning"
+            ],
+            "userHint": "MiniMax M3.1 Flash — M3 speed tier at $0.15/$0.60 per M (id per OpenRouter)."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-19",
+          "costCachedIn": 0.02
         }
       },
       "endpoint": "https://api.minimax.io/v1",
@@ -10713,7 +13504,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.59,
@@ -10775,7 +13566,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.05,
@@ -11015,7 +13806,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -11189,7 +13980,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.12,
@@ -11250,7 +14041,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.12,
@@ -11310,7 +14101,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -11371,7 +14162,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -11432,7 +14223,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0,
@@ -11564,7 +14355,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.1,
@@ -11625,7 +14416,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$",
           "costIn": 0.15,
@@ -11684,7 +14475,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.85,
@@ -12132,12 +14923,13 @@
         }
       },
       "endpoint": "https://api.elevenlabs.io/v1",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Auth header: \"xi-api-key: <key>\" (custom header, not Bearer/x-api-key)."
     },
     "fal": {
       "name": "fal.ai",
       "baseUrl": "https://queue.fal.run",
-      "auth": "query",
+      "auth": "api-key",
       "website": "https://fal.ai/",
       "docsUrl": "https://fal.ai/docs",
       "pricingUrl": "https://fal.ai/pricing",
@@ -12337,7 +15129,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -12545,7 +15337,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -12591,7 +15383,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": true
           },
           "costTier": "$$",
@@ -13102,7 +15894,8 @@
         }
       },
       "endpoint": "https://queue.fal.run",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Auth header: \"Authorization: Key <FAL_KEY>\"."
     },
     "runway": {
       "name": "Runway",
@@ -13216,7 +16009,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -13261,7 +16054,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false,
+            "visionSelectable": true,
             "capabilitiesSelectable": false
           },
           "costTier": "$$",
@@ -13346,7 +16139,7 @@
       "baseUrl": "https://api.klingai.com/v1",
       "auth": "bearer",
       "website": "https://klingai.com/",
-      "docsUrl": "https://api.klingai.com/docs",
+      "docsUrl": "https://app.klingai.com/global/dev/document-api",
       "pricingUrl": "https://klingai.com/pricing",
       "models": {
         "kling-3": {
@@ -13438,7 +16231,8 @@
         }
       },
       "endpoint": "https://api.klingai.com/v1",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Auth: JWT signed with your Access Key + Secret Key (not a simple API key), sent as Bearer token."
     },
     "stability": {
       "name": "Stability AI",
@@ -13625,7 +16419,7 @@
     "ideogram": {
       "name": "Ideogram",
       "baseUrl": "https://api.ideogram.ai/api",
-      "auth": "bearer",
+      "auth": "api-key",
       "website": "https://ideogram.ai/",
       "docsUrl": "https://ideogram.ai/docs/api",
       "pricingUrl": "https://ideogram.ai/features/api-pricing",
@@ -13673,14 +16467,15 @@
         }
       },
       "endpoint": "https://api.ideogram.ai/api",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Auth header: \"Api-Key: <key>\" (not Bearer)."
     },
     "suno": {
       "name": "Suno",
       "baseUrl": "https://api.suno.ai/v1",
       "auth": "bearer",
       "website": "https://suno.com/",
-      "docsUrl": "https://suno.com/api",
+      "docsUrl": "https://suno.com/",
       "pricingUrl": "https://suno.com/pricing",
       "models": {
         "suno-v5": {
@@ -13722,7 +16517,10 @@
             "summary": "Suno\\'s flagship — best AI music generation.",
             "userHint": "Best for creating songs with vocals."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "restricted",
+            "unverified"
+          ],
           "lastVerified": "2026-07-31",
           "source": "https://suno.com/"
         },
@@ -13787,7 +16585,8 @@
             "userHint": "Suno v5.5 is best for music generation."
           },
           "riskFlags": [
-            "unverified"
+            "unverified",
+            "restricted"
           ],
           "source": "https://suno.com/api",
           "note": "current stable (released 2026-03-26)",
@@ -13795,7 +16594,8 @@
         }
       },
       "endpoint": "https://api.suno.ai/v1",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "No official public API as of Oct 2026 (website/app only). Third-party wrappers are unofficial. baseUrl below is NOT an official endpoint."
     },
     "openrouter": {
       "name": "OpenRouter",
@@ -14143,7 +16943,8 @@
         }
       },
       "endpoint": "http://localhost:11434/v1",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Local server — engine uses the http:// endpoint field; https baseUrl is a schema-v1 placeholder (schema requires https)."
     },
     "together": {
       "name": "Together AI",
@@ -14162,7 +16963,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -14211,7 +17012,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://docs.together.ai/docs/serverless-models"
+          "source": "https://docs.together.ai/docs/serverless-models",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo": {
           "label": "Llama 3.1 405B Turbo",
@@ -14228,7 +17032,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 1.2,
@@ -14290,7 +17094,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.6,
@@ -14470,7 +17274,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.27,
@@ -14531,7 +17335,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.55,
@@ -14587,7 +17391,7 @@
           ],
           "chatRole": "specialized",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -14634,7 +17438,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://docs.together.ai/docs/inference-models"
+          "source": "https://docs.together.ai/docs/inference-models",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "Qwen/Qwen2.5-Coder-32B-Instruct": {
           "label": "Qwen 2.5 Coder 32B (Together)",
@@ -14651,7 +17458,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.5,
@@ -14705,7 +17512,7 @@
           ],
           "chatRole": "specialized",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -14752,7 +17559,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://docs.together.ai/docs/inference-models"
+          "source": "https://docs.together.ai/docs/inference-models",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "flux-1-schnell": {
           "label": "FLUX.1 Schnell (Free)",
@@ -14965,7 +17775,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.6,
@@ -15025,7 +17835,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.6,
@@ -15086,7 +17896,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.6,
@@ -15146,7 +17956,7 @@
             "musicGenSelectable": false,
             "ttsSelectable": false,
             "sttSelectable": false,
-            "visionSelectable": false
+            "visionSelectable": true
           },
           "costTier": "$$",
           "costIn": 0.55,
@@ -15371,8 +18181,65 @@
             "userHint": "Open-weight Kimi — best value for coding agents."
           },
           "riskFlags": [],
-          "lastVerified": "2026-08-02",
+          "lastVerified": "2026-11-07",
           "source": "https://openrouter.ai/moonshotai/kimi-k2.6"
+        },
+        "kimi-k3.1-pro": {
+          "label": "Kimi K3.1 Pro",
+          "emoji": "👁",
+          "family": "kimi-k3",
+          "categories": [
+            "chat"
+          ],
+          "chatRole": "primary",
+          "uiPlacement": {
+            "mainApiSelectable": true,
+            "imageGenSelectable": false,
+            "videoGenSelectable": false,
+            "musicGenSelectable": false,
+            "ttsSelectable": false,
+            "sttSelectable": false,
+            "visionSelectable": true
+          },
+          "costTier": "$$",
+          "costIn": 2,
+          "costOut": 10,
+          "costUnit": "per_1m_tokens",
+          "contextWindow": 1048576,
+          "capabilities": {
+            "textIn": true,
+            "imageIn": true,
+            "pdfIn": false,
+            "audioIn": false,
+            "videoIn": true,
+            "toolCalling": true,
+            "reasoning": true,
+            "writing": true,
+            "coding": true,
+            "visionChat": true,
+            "structuredOutput": true,
+            "streaming": true,
+            "batchApi": false
+          },
+          "strengths": [
+            "K3 Pro refresh",
+            "$2/$10 per M (10 pts below K3 $3/$15)",
+            "Released 2026-10-23"
+          ],
+          "advice": {
+            "summary": "Kimi K3.1 Pro — K3 Pro refresh at $2/$10 per M.",
+            "recommendedFor": [
+              "Long-context agents",
+              "Coding at mid-tier price"
+            ],
+            "avoidFor": [],
+            "userHint": "Kimi K3.1 Pro — K3 Pro refresh at $2/$10 per M."
+          },
+          "riskFlags": [],
+          "lastVerified": "2026-11-07",
+          "source": "https://openrouter.ai/api/v1/models",
+          "releaseDate": "2026-10-23",
+          "costCachedIn": 0.2
         }
       },
       "endpoint": "https://api.moonshot.ai/v1",
@@ -15409,7 +18276,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15456,7 +18323,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://platform.01.ai"
+          "source": "https://platform.01.ai",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "yi-large": {
           "label": "Yi Large",
@@ -15467,7 +18337,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15514,7 +18384,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://platform.01.ai"
+          "source": "https://platform.01.ai",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "yi-large-turbo": {
           "label": "Yi Large Turbo",
@@ -15525,7 +18398,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15570,7 +18443,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://platform.01.ai"
+          "source": "https://platform.01.ai",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "yi-medium": {
           "label": "Yi Medium",
@@ -15581,7 +18457,7 @@
           ],
           "chatRole": "specialized",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15626,7 +18502,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://platform.01.ai"
+          "source": "https://platform.01.ai",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "yi-spark": {
           "label": "Yi Spark",
@@ -15637,7 +18516,7 @@
           ],
           "chatRole": "specialized",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15684,7 +18563,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-03-30",
-          "source": "https://platform.01.ai"
+          "source": "https://platform.01.ai",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         }
       },
       "endpoint": "https://api.lingyiwanwu.com/v1",
@@ -15706,10 +18588,10 @@
     },
     "meta": {
       "name": "Meta",
-      "baseUrl": "https://api.meta.ai/v1",
+      "baseUrl": "https://api.together.xyz/v1",
       "auth": "bearer",
       "website": "https://ai.meta.com/",
-      "docsUrl": "https://developer.meta.com/ai/products/meta-model-api/",
+      "docsUrl": "https://ai.meta.com/",
       "pricingUrl": "https://ai.meta.com/api-pricing/",
       "models": {
         "llama-4-scout": {
@@ -15721,7 +18603,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15768,9 +18650,14 @@
             ],
             "userHint": "Largest context window of any model. Great for massive documents."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "retiring"
+          ],
           "lastVerified": "2026-07-31",
-          "source": "https://llama.meta.com/"
+          "source": "https://llama.meta.com/",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "llama-4-maverick": {
           "label": "Llama 4 Maverick",
@@ -15781,7 +18668,7 @@
           ],
           "chatRole": "secondary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15829,9 +18716,14 @@
             ],
             "userHint": "Good value open model from Meta."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "retiring"
+          ],
           "lastVerified": "2026-07-31",
-          "source": "https://llama.meta.com/"
+          "source": "https://llama.meta.com/",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "muse-spark-1.1": {
           "label": "Muse Spark 1.1",
@@ -15893,7 +18785,8 @@
             "userHint": "Meta's first self-serve paid API model. Best for agentic and tool-use tasks."
           },
           "riskFlags": [
-            "deprecated"
+            "deprecated",
+            "retiring"
           ],
           "lastVerified": "2026-08-03",
           "source": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
@@ -15909,7 +18802,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -15971,9 +18864,14 @@
             ],
             "userHint": "Muse Spark 1.3 is best for agentic."
           },
-          "riskFlags": [],
+          "riskFlags": [
+            "retiring"
+          ],
           "source": "https://developer.meta.com/ai/products/meta-model-api/",
-          "description": "Meta's first closed frontier model — agentic workflows, competitive coding, native multimodal perception. OpenAI SDK compatible (dev.meta.ai)."
+          "description": "Meta's first closed frontier model — agentic workflows, competitive coding, native multimodal perception. OpenAI SDK compatible (dev.meta.ai).",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "muse-spark-1.3-contributor": {
           "label": "Muse Spark 1.3 Contributor",
@@ -15984,7 +18882,7 @@
           ],
           "chatRole": "secondary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -16044,21 +18942,26 @@
             "userHint": "Muse Spark 1.3 is best for agentic."
           },
           "riskFlags": [
-            "unverified"
+            "unverified",
+            "retiring"
           ],
           "source": "https://llmgateway.io/models/muse-spark-1.3-contributor",
           "description": "Meta's first closed frontier model — agentic workflows, competitive coding, native multimodal perception. OpenAI SDK compatible (dev.meta.ai).",
           "note": "Contributor variant released 2026-09-02 (LLM Gateway timeline). Pricing/positioning pending official Meta docs - unverified.",
-          "addedAt": "2026-09-21"
+          "addedAt": "2026-09-21",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         }
       },
       "endpoint": "https://api.together.xyz/v1",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Meta direct Llama API shut down 2026-07-06. Llama models now served via Together (endpoint below) or self-hosting."
     },
     "amazon": {
       "name": "Amazon",
       "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-      "auth": "bearer",
+      "auth": "aws-sigv4",
       "website": "https://aws.amazon.com/bedrock/",
       "docsUrl": "https://docs.aws.amazon.com/bedrock/",
       "pricingUrl": "https://aws.amazon.com/bedrock/pricing/",
@@ -16072,7 +18975,7 @@
           ],
           "chatRole": "secondary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -16122,7 +19025,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-07-31",
-          "source": "https://aws.amazon.com/bedrock/nova/"
+          "source": "https://aws.amazon.com/bedrock/nova/",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "amazon-nova-pro": {
           "label": "Amazon Nova Pro",
@@ -16133,7 +19039,7 @@
           ],
           "chatRole": "secondary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -16183,7 +19089,10 @@
           },
           "riskFlags": [],
           "lastVerified": "2026-07-31",
-          "source": "https://aws.amazon.com/bedrock/nova/"
+          "source": "https://aws.amazon.com/bedrock/nova/",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         },
         "amazon-nova-2-lite": {
           "label": "Amazon Nova 2 Lite",
@@ -16194,7 +19103,7 @@
           ],
           "chatRole": "primary",
           "uiPlacement": {
-            "mainApiSelectable": true,
+            "mainApiSelectable": false,
             "imageGenSelectable": false,
             "videoGenSelectable": false,
             "musicGenSelectable": false,
@@ -16235,11 +19144,15 @@
             "unverified"
           ],
           "source": "https://docs.aws.amazon.com/bedrock/",
-          "releaseDate": "2025-12"
+          "releaseDate": "2025-12",
+          "chatSelectable": false,
+          "unsupportedInBuild": true,
+          "unsupportedReason": "Provider adapter not implemented in providers.js — offering it would fail with 'No AI provider configured'."
         }
       },
       "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "AWS SigV4 signing (access key ID + secret access key) — not a bearer token. Use the converse API."
     },
     "kokoro": {
       "name": "Kokoro",
@@ -16296,7 +19209,8 @@
         }
       },
       "endpoint": "local",
-      "chinaAvailable": false
+      "chinaAvailable": false,
+      "description": "Local server — engine uses the local endpoint; https baseUrl is a schema-v1 placeholder (schema requires https)."
     },
     "replicate": {
       "name": "Replicate",
@@ -17840,11 +20754,24 @@
     }
   },
   "meta": {
-    "patched": "specialist-cleanup-v5.8.5",
-    "version": "5.9.2",
-    "updated": "2026-09-21",
-    "description": " | v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10.",
-    "lastAudited": "2026-09-21",
-    "auditNote": "Live-verified Sep 21 2026 (weekly ONLY-TRUTH audit): v5.9.2 (2026-09-21 weekly audit): added openai gpt-image-2.5-flare/-sunburst, google gemini-3.8-live(+extended-thinking)/gemini-3.5-transcribe/gemini-omni-1.1-flash, meta muse-spark-1.3-contributor; price fixes gpt-5.6 sol/terra/luna (Jul-30 cuts + Sol promo), grok-4.6 $2/$6, kimi-k3 $3/$15 ctx 1M, MiniMax-M3 $0.30/$1.20; deepseek-v4-flash hidden (retired -> v4.1-flash per official docs); qwen-turbo retiring 2026-10-10."
+    "patched": "live-docs-audit-v5.9.5",
+    "version": "5.9.5",
+    "updated": "2026-11-07",
+    "description": "v5.9.5 (2026-11-07 live-docs audit, Fay): re-verified every provider row against official documentation fetched today. OPENAI: added the 2026 audio/realtime line (gpt-live-1 $0.05/min, gpt-realtime-2.1 / 2.1-mini / 2, gpt-realtime-translate, gpt-live-transcribe, gpt-realtime-whisper, gpt-audio-1.5, gpt-transcribe), image line (gpt-image-2.6-sunburst / -flare), and the Daybreak cyber/legal/life-sciences rows (gpt-6-cyber, gpt-5.6-cyber, gpt-6-astra-law, gpt-6-rosalind). REMOVED gpt-6.1-terra-pro - it does not exist in the official catalogue and its model page returns 404. HID 5 terminal-flag models that were still selectable (gpt-5.4-nano, gpt-image-1, gpt-image-1.5, gpt-image-1-mini, gpt-4o-mini-tts). GOOGLE: added gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.5-live-translate-preview, gemini-3.5-transcribe-live, gemini-2.5-flash-image (legacy); HID deprecated gemini-2.5-pro and gemini-2.5-flash (auto-routing to 3.8-flash / 3.5-flash-lite on 2026-12-01). ANTHROPIC: lineup confirmed current + correctly priced (Fable 5.1 $10/$50, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50). PRICES RE-CONFIRMED vs official rate card: gpt-6-astra 10/50, gpt-6.1-sol 2/10, gpt-6.1-terra 1/5, gpt-6-luna 0.10/0.50, gpt-5.6-sol 4/20, gpt-5.6-terra 2/12, gpt-5.6-luna 0.20/1.20, gemini-4-argon 2/10 (rises to 4/20 on 2026-12-01), gemini-3.8-flash 0.75/3.75 (rises 2027-01-01). meta block repaired - it was stuck at v5.9.3 / 2026-10-19 while _meta said v5.9.4.",
+    "lastAudited": "2026-11-07",
+    "auditNote": "Live-verified 2026-11-07 against developers.openai.com (models/all + pricing), docs.claude.com models overview, ai.google.dev models + pricing.",
+    "lastSelectabilityAudit": {
+      "date": "2026-10-17",
+      "unit": "HARDEN u004",
+      "modelsDisabled": 21,
+      "providers": [
+        "amazon",
+        "cohere",
+        "meta",
+        "together",
+        "xai",
+        "yi"
+      ]
+    }
   }
 }
