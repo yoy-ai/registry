@@ -1,4 +1,15 @@
-# YOY AI - Only Truth AI Model Registry
+# YOY AI Model Registry
+
+**YOY = You Own Your AI.** One of the most sophisticated AI agents — all free. Any AI model, anytime, any task.
+
+This is the open registry the YOY AI agent reads — every provider, model, endpoint, price and
+capability YOY can use. **Bring your own key: 300+ models, 35 providers** — or point YOY at
+your own local AI (Ollama, LM Studio, Jan, llama.cpp).
+
+- **Website:** [yoyai.io](https://yoyai.io) · **App:** [yoy-ai/yoyai-app](https://github.com/yoy-ai/yoyai-app) · **Org:** [github.com/yoy-ai](https://github.com/yoy-ai)
+- **Licence:** Apache-2.0 (open data) · **Consumed by:** every YOY AI install, weekly auto-sync
+
+---
 
 Production feed for ALL YOY AI installs (HQ + production users).
 
