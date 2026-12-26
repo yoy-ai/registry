@@ -60,3 +60,14 @@ users cannot update the app at all. Upload them with:
 node scripts/sync-cn-mirror.js --file out/latest-mac.yml --key updates/latest-mac.yml
 node scripts/sync-cn-mirror.js --file out/<installer>.dmg --key updates/<installer>.dmg --no-verify
 ```
+
+## License
+
+The data in this repository is released under the **PolyForm Shield License 1.0.0**
+(see `LICENSE`) — free to read, cache, mirror and redistribute for any purpose that
+does not compete with YOY AI.
+
+## Current release
+
+Latest published app release: **v1.7.4 — Christmas Release**
+<https://github.com/yoy-ai/yoyai-app/releases/latest>
